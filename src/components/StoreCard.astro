@@ -1,0 +1,113 @@
+---
+import { addressLine, type Store } from '../config/site';
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  store: Store;
+  offset?: boolean;
+  delay?: number;
+}
+const { store, offset = false, delay = 0 } = Astro.props;
+---
+
+<article class:list={['store-card group', { 'store-card--offset': offset }]} aria-labelledby={`card-${store.id}`}>
+  <a href={`/our-stores/#store-${store.id}`} class="store-card__media" tabindex="-1" aria-hidden="true">
+    <Media
+      image={store.image as ImageKey}
+      alt={store.imageAlt}
+      ratio="4/5"
+      sizes="(min-width: 1024px) 46vw, 100vw"
+      zoom
+      parallax={0.06}
+      delay={delay}
+    />
+  </a>
+  <div class="store-card__body" data-reveal="up" style={`--d:${delay + 200}ms`}>
+    <div class="store-card__head">
+      <span class="num">{store.index}</span>
+      <span class="eyebrow">{store.collections} — {store.area}</span>
+    </div>
+    <h3 class="store-card__name" id={`card-${store.id}`}>
+      <a href={`/our-stores/#store-${store.id}`}>{store.name}</a>
+    </h3>
+    <p class="store-card__address small">
+      {addressLine(store)}
+      {!store.address && <span class="pending__tag">Street address to be confirmed</span>}
+    </p>
+    {
+      store.hours && (
+        <p class="store-card__hours small">
+          {store.hours.map((h) => `${h.days} ${h.time}`).join(' · ')}
+        </p>
+      )
+    }
+    <div class="store-card__actions">
+      <a href={store.mapsUrl} target="_blank" rel="noopener noreferrer" class="link">
+        Get directions <Icon name="arrow-up-right" size={13} />
+        <span class="visually-hidden">to {store.name} on Google Maps (opens in a new tab)</span>
+      </a>
+      <a href={`/our-stores/#store-${store.id}`} class="link">
+        Boutique details <Icon name="arrow-right" size={13} />
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .store-card--offset {
+    margin-top: clamp(0px, 12vw, 200px);
+  }
+  .store-card__media {
+    display: block;
+  }
+  .store-card__body {
+    padding-top: 28px;
+  }
+  .store-card__head {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .store-card__name {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h2);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: var(--track-tight);
+  }
+  .store-card__name a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 800ms var(--ease-out);
+  }
+  .store-card__name a:hover {
+    background-size: 100% 1px;
+  }
+  .store-card__address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--c-text-muted);
+  }
+  .store-card__hours {
+    margin-top: 6px;
+    color: var(--c-ivory);
+  }
+  .store-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--c-line);
+  }
+  @media (max-width: 1023px) {
+    .store-card--offset {
+      margin-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,424 @@
+---
+import { nav, instagram, instagramUrl, stores } from '../config/site';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path === href;
+const left = nav.slice(0, 2);
+const right = nav.slice(2);
+---
+
+<header class="header" id="site-header" data-header>
+  <div class="header__strip" aria-hidden="true">
+    <span>Discover MORINO</span><span class="header__dot"></span><span>Marrakech, Morocco</span>
+  </div>
+  <div class="header__bar container">
+    <nav class="header__nav header__nav--left" aria-label="Collections">
+      {
+        left.map((item) => (
+          <a href={item.href} class="header__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="/" class="header__logo" aria-label="MORINO — home">MORINO</a>
+
+    <div class="header__right">
+      <nav class="header__nav" aria-label="House">
+        {
+          right.map((item) => (
+            <a href={item.href} class="header__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <a href="/#instagram" class="header__ig" aria-label="MORINO on Instagram">
+        <Icon name="instagram" size={18} />
+      </a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="header__toggle-label" data-menu-label>Menu</span>
+        <span class="header__burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="mobile-menu" data-menu aria-hidden="true" inert>
+  <div class="menu__inner container">
+    <nav aria-label="Mobile">
+      <ol class="menu__list">
+        <li style="--i:0">
+          <a href="/" class="menu__link" aria-current={path === '/' ? 'page' : undefined}>
+            <span class="menu__num">00</span><span class="menu__text">Home</span>
+          </a>
+        </li>
+        {
+          nav.map((item, i) => (
+            <li style={`--i:${i + 1}`}>
+              <a href={item.href} class="menu__link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                <span class="menu__num">0{i + 1}</span>
+                <span class="menu__text">{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <div class="menu__foot" style="--i:6">
+      <div>
+        <p class="eyebrow">Instagram</p>
+        <ul>
+          {
+            Object.values(instagram).map((acc) => (
+              <li>
+                <a href={instagramUrl(acc)} target="_blank" rel="noopener noreferrer" class="menu__small">
+                  {acc.label}
+                  <Icon name="arrow-up-right" size={12} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Boutiques</p>
+        <ul>
+          {
+            stores.map((s) => (
+              <li>
+                <a href={`/our-stores/#store-${s.id}`} class="menu__small">{s.area}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .header {
+    view-transition-name: site-header;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    color: var(--c-ivory);
+    transition:
+      transform 700ms var(--ease-out),
+      background-color 500ms var(--ease-std),
+      backdrop-filter 500ms var(--ease-std);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--c-line);
+    opacity: 0;
+    transition: opacity 500ms var(--ease-std);
+  }
+  /* soft top shade keeps the nav legible over bright imagery */
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -60px;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(9 9 9 / 0.55), transparent);
+    pointer-events: none;
+    transition: opacity 500ms var(--ease-std);
+  }
+  .header:global(.is-scrolled) {
+    background: rgb(9 9 9 / 0.82);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  }
+  .header:global(.is-scrolled)::after {
+    opacity: 1;
+  }
+  .header:global(.is-scrolled)::before {
+    opacity: 0;
+  }
+  .header:global(.is-hidden) {
+    transform: translateY(-100%);
+  }
+
+  .header__strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    height: 32px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--c-stone);
+    border-bottom: 1px solid var(--c-line);
+    overflow: hidden;
+    transition:
+      height 500ms var(--ease-out),
+      opacity 400ms var(--ease-std),
+      border-color 400ms;
+  }
+  .header__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .header:global(.is-scrolled) .header__strip {
+    height: 0;
+    opacity: 0;
+    border-color: transparent;
+  }
+
+  .header__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: var(--header-h);
+  }
+  .header__nav {
+    display: flex;
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .header__right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .header__link {
+    position: relative;
+    padding-block: 8px;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--c-ivory) 82%, transparent);
+    transition: color var(--dur-fast) var(--ease-std);
+  }
+  .header__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0.28em;
+    bottom: 2px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 600ms var(--ease-out);
+  }
+  .header__link:hover,
+  .header__link[aria-current='page'] {
+    color: var(--c-white);
+  }
+  .header__link:hover::after,
+  .header__link[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .header__logo {
+    font-family: var(--f-serif);
+    font-size: clamp(1.35rem, 2vw, 1.9rem);
+    letter-spacing: 0.32em;
+    margin-right: -0.32em;
+    color: var(--c-white);
+    line-height: 1;
+    transition: letter-spacing 900ms var(--ease-out), color var(--dur-fast);
+  }
+  .header__logo:hover {
+    color: var(--c-stone);
+  }
+
+  .header__ig {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -11px;
+    color: color-mix(in srgb, var(--c-ivory) 82%, transparent);
+    transition: color var(--dur-fast);
+  }
+  .header__ig:hover {
+    color: var(--c-white);
+  }
+
+  .header__toggle {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    margin-right: -6px;
+    padding-inline: 6px;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+  .header__burger {
+    position: relative;
+    width: 26px;
+    height: 10px;
+  }
+  .header__burger span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+    transition:
+      transform 600ms var(--ease-out),
+      top 600ms var(--ease-out);
+  }
+  .header__burger span:first-child {
+    top: 0;
+  }
+  .header__burger span:last-child {
+    top: 9px;
+    left: 8px;
+  }
+  :global(.menu-open) .header__burger span:first-child {
+    top: 5px;
+    transform: rotate(25deg);
+  }
+  :global(.menu-open) .header__burger span:last-child {
+    top: 5px;
+    left: 0;
+    transform: rotate(-25deg);
+  }
+
+  @media (max-width: 1023px) {
+    .header__strip,
+    .header__nav,
+    .header__ig {
+      display: none;
+    }
+    .header__bar {
+      grid-template-columns: auto 1fr;
+    }
+    .header__logo {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .header__right {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .header__toggle {
+      display: inline-flex;
+    }
+  }
+
+  /* ---------- Mobile menu ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--c-black);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 900ms var(--ease-inout);
+    overflow-y: auto;
+  }
+  :global(.menu-open) .menu {
+    clip-path: inset(0 0 0 0);
+  }
+  .menu__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: calc(var(--header-h) + 6vh);
+    padding-bottom: 36px;
+    gap: 48px;
+  }
+  .menu__list li,
+  .menu__foot {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 500ms var(--ease-std),
+      transform 500ms var(--ease-out);
+  }
+  :global(.menu-open) .menu__list li,
+  :global(.menu-open) .menu__foot {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 900ms var(--ease-std) calc(300ms + var(--i) * 70ms),
+      transform 1100ms var(--ease-out) calc(300ms + var(--i) * 70ms);
+  }
+  .menu__list {
+    border-top: 1px solid var(--c-line);
+  }
+  .menu__list li {
+    border-bottom: 1px solid var(--c-line);
+  }
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding-block: 14px;
+  }
+  .menu__num {
+    font-size: var(--fs-label);
+    letter-spacing: 0.2em;
+    color: var(--c-stone);
+    min-width: 2ch;
+  }
+  .menu__text {
+    font-family: var(--f-serif);
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    transition:
+      transform 600ms var(--ease-out),
+      color 300ms;
+  }
+  .menu__link:hover .menu__text,
+  .menu__link[aria-current='page'] .menu__text {
+    color: var(--c-stone);
+  }
+  .menu__link[aria-current='page'] .menu__text {
+    font-style: italic;
+    text-transform: none;
+  }
+  .menu__link:active .menu__text {
+    transform: translateX(8px);
+  }
+  .menu__foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .menu__foot .eyebrow {
+    margin-bottom: 12px;
+  }
+  .menu__small {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+  }
+  @media (min-width: 1024px) {
+    .menu {
+      display: none;
+    }
+  }
+</style>

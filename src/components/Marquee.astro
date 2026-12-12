@@ -1,0 +1,88 @@
+---
+interface Props {
+  items: string[];
+  tone?: 'line' | 'solid';
+  speed?: number;
+}
+const { items, tone = 'line', speed = 48 } = Astro.props;
+const run = [...items, ...items];
+---
+
+<div class:list={['marquee', `marquee--${tone}`]} aria-hidden="true" style={`--speed:${speed}s`}>
+  <div class="marquee__track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee__group">
+          {run.map((t, i) => (
+            <span class:list={['marquee__item', { 'marquee__item--alt': i % 2 }]}>
+              {t}
+              <span class="marquee__sep" />
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--c-line);
+    padding-block: clamp(18px, 2.4vw, 34px);
+    user-select: none;
+  }
+  .marquee--solid {
+    background: var(--c-ivory);
+    color: var(--c-black);
+    border-color: transparent;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--speed) linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__group {
+    display: flex;
+    flex-shrink: 0;
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(24px, 3.5vw, 56px);
+    padding-right: clamp(24px, 3.5vw, 56px);
+    font-family: var(--f-serif);
+    font-size: clamp(2rem, 5.5vw, 5.5rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .marquee__item--alt {
+    font-style: italic;
+    text-transform: none;
+    color: var(--c-stone);
+  }
+  .marquee--solid .marquee__item--alt {
+    color: #6d6558;
+  }
+  .marquee__sep {
+    width: 0.32em;
+    height: 0.32em;
+    border: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+</style>

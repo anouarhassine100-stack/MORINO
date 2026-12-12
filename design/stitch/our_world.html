@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORINO — Our World | Marrakech</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-black': '#090909',
+        'charcoal': '#181818',
+        'soft-black': '#242321',
+        'warm-stone': '#B5A995',
+        'ivory': '#E8E4DC',
+        'pure-white': '#FFFFFF',
+        'surface': '#090909',
+        'on-surface': '#E8E4DC',
+        'surface-container-low': '#181818',
+        'surface-container': '#242321',
+        'surface-container-high': '#32302F',
+        'on-surface-variant': '#B5A995',
+        'primary': '#E8E4DC',
+        'on-primary': '#090909',
+        'secondary': '#B5A995',
+        'on-secondary': '#090909',
+        'outline': '#494645',
+        'outline-variant': '#32302F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '80px',
+        'section-lg': '112px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '2.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-zoom': '600ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&amp;family=Raleway:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-ivory selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Shell -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-deep-black/75 transition-colors duration-state-change ease-state-change">
+      <div class="bg-surface-container-low border-b border-outline-variant px-page-margin-desktop py-2 text-center">
+        <span class="font-label text-label-sm uppercase text-warm-stone" data-design-text-token="label-sm">DISCOVER MORINO — MARRAKECH</span>
+      </div>
+      <nav aria-label="Primary Navigation" class="max-w-[1440px] mx-auto px-page-margin-desktop py-5 flex items-center justify-between">
+        <a href="../home-desktop/Homepage.html" class="font-headline text-title-lg tracking-widest uppercase text-pure-white hover:text-warm-stone transition-colors duration-state-change" data-design-text-token="title-lg">MORINO</a>
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../men-desktop/Men.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white transition-colors duration-state-change" data-design-text-token="label-md">MEN</a>
+          <a href="../women-desktop/Women.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white transition-colors duration-state-change" data-design-text-token="label-md">WOMEN</a>
+          <a href="../our-world-desktop/OurWorld.html" aria-current="page" class="font-label text-label-md uppercase text-pure-white border-b border-pure-white pb-1" data-design-text-token="label-md">OUR WORLD</a>
+          <a href="../our-stores-desktop/OurStores.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white transition-colors duration-state-change" data-design-text-token="label-md">OUR STORES</a>
+        </div>
+        <a href="#instagram" aria-label="MORINO on Instagram" class="inline-flex items-center justify-center w-10 h-10 text-ivory hover:text-pure-white transition-colors duration-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20"></rect>
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- Our World Hero -->
+      <section class="relative min-h-[680px] flex items-end bg-surface overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAC4TI0dJEz3kQbqbWiDzX6F2xN6aR2v4GnkLrxOtc5DesxjK1RjvxJ9GdUtNnbF-4KJExRCBgiSgCS5d-AUFFlWw5DAXlliDSKXB6pMwEAE6P-05_z4FHTPHS7lVAcdX-7_9XgzbnkJAfQdaM1fE87g-tQ3zbC3IeDEEx27VsA0vXaP1PX1k117h3Auk22ThSIUh7luaHHCqSgZxw_MqlRHH8jaFKHnSSSDqx0UAnBSQA-LtXmjNo6Mao" alt="Atmospheric Marrakech fashion studio with warm desert light across dark textured walls" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-deep-black/75"></div>
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-page-margin-desktop pb-section-md pt-section-lg">
+          <div class="max-w-4xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-warm-stone" data-design-text-token="label-md">OUR WORLD — MARRAKECH</span>
+            <h1 class="font-display text-display-xl text-pure-white uppercase text-balance" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl">AN EXPRESSION OF INDIVIDUALITY.</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typography-Driven Narrative -->
+      <section class="bg-surface border-t border-outline-variant py-section-lg">
+        <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-12 lg:col-span-4">
+            <span class="font-label text-label-md uppercase text-warm-stone" data-design-text-token="label-md">PHILOSOPHY</span>
+          </div>
+          <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
+            <h2 class="font-headline text-headline-lg text-ivory text-balance" data-design-text-token="headline-lg">
+              Not simply about clothing, but about a distinctive perspective on fashion and personal style.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Rooted in Marrakech, MORINO exists at the intersection of independent garment design, architectural space, and contemporary street culture. Every silhouette is considered in dialogue with the dark, tactile environments of our two boutiques.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Boutique Interior Architecture Details -->
+      <section class="bg-surface-container-low border-t border-outline-variant py-section-lg">
+        <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-section-sm">
+          <div class="grid grid-cols-12 gap-gutter-lg items-end">
+            <div class="col-span-12 lg:col-span-7">
+              <span class="font-label text-label-md uppercase text-warm-stone" data-design-text-token="label-md">SPATIAL IDENTITY</span>
+              <h2 class="font-display text-display-lg text-ivory uppercase mt-2" data-design-text-token="display-lg">DARK ARCHITECTURE</h2>
+            </div>
+            <p class="col-span-12 lg:col-span-5 font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Black wooden flooring, matte black walls, custom shelving, and unusual decorative objects frame each garment as an intentional work.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-lg">
+            <div class="col-span-12 md:col-span-6 aspect-[16/9] bg-surface overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmLKNClpVJZZbZd4EBcL32VcEhFUTk4q0XteVx3vWXsNfOwH4m9Ft5W0GDyHp9Da9zQGjCLGOthw-fT0KNhClwn7BC2G1N1XuDhJZoeGKOHm7M3ai1z0vbXHjPilnl_yU3J1T_0I4gsux6shLfRdn4SIC4Cbh1GNfZv1NCKWyWmyaITpnYuFixFUahDPXi1epjOrOdnsOd6o7DZ0mrXu2bD6voMxX5ljnZQFJ6fCiNrEFwWDmvIlp4xnKT028DqA" alt="Black wooden flooring and architectural shelving inside MORINO Men" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-12 md:col-span-6 aspect-[16/9] bg-surface overflow-hidden border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfIlkDY-ZyCgNfosyHfjfpo8KDhsrwMSDIvt4MmoT5WuAqqV49Foa1eJ9yeYQ_7wNKe9_J8-8A7AfFX9ymFb95dbqh5kiEPymvVk873ijWKwv8_yEAatY5dPB5T8WV58PF5pNl3BwSHZyUmpQiN6GZPPZ_REH2UC-bOtnViZU7m4pmjeJpNHtrkesaTXldWKGJ1ndxNyGFKKyEYQk_oxfWak2Zq1lIYXr3u9fT7BmrHmByLrcmF4qLL0C0WZnCwEG3" alt="Sculptural travertine and matte black walls inside MORINO Women" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campaign Visual Narrative -->
+      <section class="bg-surface border-t border-outline-variant py-section-lg">
+        <div class="max-w-[1440px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-12 lg:col-span-7 aspect-[16/9] bg-surface-container-low overflow-hidden border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAmGK4CSST9hFMWChnKJbA-7MCRuP1CcxMxv-Vy9wHy6BziAnzzPYUVvAY6e3KAsoHh6LzxcP7D2X6v5-vqzVtu6MSiXbjCZT0gHtlYF_JNlSA_NjACmgKPu7qhPP3seTqaFF6RiqHrzwE7JVdBdOICy_z-GHMBNcUFSEzgZlmZjqWJTF5KEfBR5J7UsPaaVVnqWlk_UFMhlVujJ4lfurF10wsbOIlx54gWzv_3H_MZUlah1Fp5" alt="MORINO campaign models in dark architectural setting" class="w-full h-full object-cover">
+          </div>
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-md uppercase text-warm-stone" data-design-text-token="label-md">VISIT MARRAKECH</span>
+            <h2 class="font-headline text-headline-lg text-ivory uppercase" data-design-text-token="headline-lg">EXPERIENCE THE SPACES.</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Discover both MORINO Men and MORINO Women physical boutiques in Marrakech.
+            </p>
+            <div>
+              <a href="../our-stores-desktop/OurStores.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-on-primary border border-primary rounded-none transition-colors duration-state-change hover:bg-pure-white">
+                <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">EXPLORE OUR STORES</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Dark Footer -->
+    <footer id="instagram" class="bg-surface-container-low border-t border-outline-variant py-section-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin-desktop flex flex-col gap-section-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-headline text-headline-lg tracking-widest uppercase text-pure-white" data-design-text-token="headline-lg">MORINO</span>
+            <p class="font-body text-body-md text-on-surface-variant max-w-sm" data-design-text-token="body-md">Marrakech, Morocco.</p>
+          </div>
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-warm-stone" data-design-text-token="label-sm">COLLECTIONS</span>
+              <a href="../men-desktop/Men.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">MEN</a>
+              <a href="../women-desktop/Women.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">WOMEN</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-warm-stone" data-design-text-token="label-sm">HOUSE</span>
+              <a href="../our-world-desktop/OurWorld.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">OUR WORLD</a>
+              <a href="../our-stores-desktop/OurStores.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">OUR STORES</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-warm-stone" data-design-text-token="label-sm">CONNECT</span>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">INSTAGRAM</a>
+              <a href="../our-stores-desktop/OurStores.html" class="font-label text-label-md uppercase text-ivory hover:text-pure-white" data-design-text-token="label-md">CONTACT</a>
+            </div>
+          </div>
+        </div>
+        <div class="pt-gutter-lg border-t border-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">MORINO — MARRAKECH, MOROCCO</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">MEN / WOMEN</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      if (!header) return;
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.add('bg-surface', 'border-b', 'border-outline-variant');
+        } else {
+          header.classList.remove('bg-surface', 'border-b', 'border-outline-variant');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+    })();
+  </script>
+
+
+</body></html>

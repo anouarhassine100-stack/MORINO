@@ -1,0 +1,139 @@
+---
+/**
+ * Large boutique invitation used at the end of the Men / Women pages.
+ * Both MORINO boutiques carry the Men and Women collections.
+ */
+import { stores, instagram, instagramUrl, addressLine } from '../config/site';
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import SplitHeading from './SplitHeading.astro';
+
+interface Props {
+  collection: 'men' | 'women';
+  heading: string[];
+  image: ImageKey;
+  tone?: 'black' | 'soft';
+}
+const { collection, heading, image, tone = 'black' } = Astro.props;
+const ig = instagram[collection];
+const label = collection === 'men' ? 'MORINO Men' : 'MORINO Women';
+---
+
+<section class:list={['banner', `banner--${tone}`]} aria-labelledby={`banner-${collection}`}>
+  <div class="banner__media">
+    <Media image={image} ratio="fill" sizes="100vw" parallax={0.08} badge="tr" />
+    <div class="banner__shade"></div>
+  </div>
+  <div class="banner__content container">
+    <div class="banner__panel">
+      <p class="eyebrow eyebrow--line" data-reveal="up">Visit — {label} in both boutiques</p>
+      <SplitHeading lines={heading} class="h1 banner__title" id={`banner-${collection}`} />
+      <ul class="banner__stores" data-reveal="up" style="--d:200ms">
+        {
+          stores.map((s) => (
+            <li class="banner__store">
+              <span class="num">{s.index}</span>
+              <span class="banner__store-text">
+                <span class="banner__store-name">{s.name}</span>
+                <span class="small">{addressLine(s)}{s.hours && ` · ${s.hours.map((h) => `${h.days} ${h.time}`).join(", ")}`}</span>
+              </span>
+              <a href={s.mapsUrl} target="_blank" rel="noopener noreferrer" class="link">
+                Directions <Icon name="arrow-up-right" size={13} />
+                <span class="visually-hidden">to {s.name} on Google Maps (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="banner__actions" data-reveal="up" style="--d:300ms">
+        <Button href="/our-stores/">Store details</Button>
+        <a href={instagramUrl(ig)} target="_blank" rel="noopener noreferrer" class="link">
+          {ig.handle ? `@${ig.handle}` : `${ig.label} on Instagram`}
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .banner {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .banner__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .banner__shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(9 9 9 / 0.94) 8%, rgb(9 9 9 / 0.35) 55%, rgb(9 9 9 / 0.2)),
+      linear-gradient(to right, rgb(9 9 9 / 0.65), transparent 70%);
+  }
+  .banner--soft .banner__shade {
+    background:
+      linear-gradient(to top, rgb(36 35 33 / 0.96) 8%, rgb(36 35 33 / 0.4) 55%, rgb(36 35 33 / 0.15)),
+      linear-gradient(to right, rgb(36 35 33 / 0.6), transparent 70%);
+  }
+  .banner__content {
+    padding-block: calc(var(--header-h) + 64px) clamp(48px, 7vw, 96px);
+  }
+  .banner__panel {
+    max-width: 720px;
+  }
+  .banner__title {
+    margin-top: 24px;
+  }
+  .banner__stores {
+    margin-top: 40px;
+    border-top: 1px solid var(--c-line-strong);
+  }
+  .banner__store {
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--c-line-strong);
+  }
+  .banner__store-text {
+    display: grid;
+    gap: 2px;
+  }
+  .banner__store-name {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h4);
+    text-transform: uppercase;
+  }
+  .banner__store-text .small {
+    color: var(--c-text-muted);
+  }
+  .banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 36px;
+  }
+  @media (max-width: 767px) {
+    .banner__store {
+      grid-template-columns: 32px 1fr;
+    }
+    .banner__store .link {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .banner__actions :global(.btn) {
+      flex: 1 1 100%;
+    }
+  }
+</style>

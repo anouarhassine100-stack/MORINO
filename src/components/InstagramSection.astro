@@ -1,0 +1,167 @@
+---
+/**
+ * Instagram invitation. Shows MORINO's two accounts and an editorial image
+ * strip. These images are NOT Instagram posts — no posts or statistics are
+ * fabricated. Replace with an official embed or feed integration if desired.
+ */
+import { instagram, instagramUrl } from '../config/site';
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+import SplitHeading from './SplitHeading.astro';
+import Pending from './Pending.astro';
+
+interface Props {
+  frames?: ImageKey[];
+}
+const { frames = ['detail01', 'women07', 'interior05', 'men05', 'women06'] } = Astro.props;
+const accounts = Object.values(instagram);
+---
+
+<section class="ig section" id="instagram" aria-labelledby="ig-title">
+  <div class="container">
+    <div class="ig__head">
+      <div>
+        <p class="eyebrow eyebrow--line" data-reveal="up">Instagram</p>
+        <SplitHeading lines={['Follow the', '<em>MORINO</em> world.']} class="h1 ig__title" id="ig-title" />
+      </div>
+      <ul class="ig__accounts">
+        {
+          accounts.map((acc, i) => (
+            <li data-reveal="up" style={`--d:${150 + i * 100}ms`}>
+              <a href={instagramUrl(acc)} target="_blank" rel="noopener noreferrer" class="ig__account">
+                <Icon name="instagram" size={22} />
+                <span class="ig__account-text">
+                  <span class="ig__account-name">{acc.label}</span>
+                  <span class="ig__handle">
+                    {acc.handle ? `@${acc.handle}` : <Pending placeholder="Handle" />}
+                  </span>
+                </span>
+                <Icon name="arrow-up-right" size={16} class="ig__arrow" />
+                <span class="visually-hidden">(opens Instagram in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="ig__strip" aria-label="Editorial imagery">
+    {
+      frames.map((key, i) => (
+        <div class:list={['ig__frame', `ig__frame--${i}`]}>
+          <Media image={key} ratio={i % 2 ? '4/5' : '3/4'} sizes="(min-width: 1024px) 20vw, 45vw" zoom delay={i * 90} />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .ig {
+    overflow: hidden;
+  }
+  .ig__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: clamp(48px, 7vw, 96px);
+  }
+  .ig__title {
+    margin-top: 22px;
+  }
+  .ig__title :global(em) {
+    color: var(--c-stone);
+    font-style: italic;
+    text-transform: none;
+  }
+  .ig__accounts {
+    display: grid;
+    gap: 12px;
+    min-width: min(420px, 100%);
+  }
+  .ig__account {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--c-line-strong);
+    transition:
+      background-color 500ms var(--ease-out),
+      color 500ms var(--ease-out),
+      border-color 500ms;
+  }
+  .ig__account:hover {
+    background: var(--c-ivory);
+    color: var(--c-black);
+    border-color: var(--c-ivory);
+  }
+  .ig__account:hover :global(.pending),
+  .ig__account:hover :global(.pending__tag) {
+    color: var(--c-black);
+    border-color: var(--c-black);
+  }
+  .ig__account-text {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+  }
+  .ig__account-name {
+    font-family: var(--f-serif);
+    font-size: 1.375rem;
+    line-height: 1.1;
+  }
+  .ig__handle {
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+  }
+  .ig__account :global(.ig__arrow) {
+    transition: transform 600ms var(--ease-out);
+  }
+  .ig__account:hover :global(.ig__arrow) {
+    transform: translate(3px, -3px);
+  }
+
+  .ig__strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap);
+    padding-inline: var(--gap);
+    align-items: start;
+  }
+  .ig__frame--1 {
+    margin-top: 12vw;
+  }
+  .ig__frame--2 {
+    margin-top: 4vw;
+  }
+  .ig__frame--3 {
+    margin-top: 16vw;
+  }
+  .ig__frame--4 {
+    margin-top: 2vw;
+  }
+  @media (max-width: 1023px) {
+    .ig__head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .ig__strip {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .ig__strip::-webkit-scrollbar {
+      display: none;
+    }
+    .ig__frame {
+      flex: 0 0 62vw;
+      scroll-snap-align: start;
+      margin-top: 0 !important;
+    }
+  }
+</style>

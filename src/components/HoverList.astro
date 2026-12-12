@@ -1,0 +1,149 @@
+---
+/**
+ * Typographic index of themes. On desktop a floating image follows the
+ * cursor; on touch devices each row shows its own thumbnail instead.
+ */
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+
+interface Item {
+  title: string;
+  note: string;
+  image: ImageKey;
+}
+interface Props {
+  items: Item[];
+  italic?: boolean;
+}
+const { items, italic = false } = Astro.props;
+---
+
+<div class:list={['hl', { 'hl--italic': italic }]} data-hover-list>
+  <ol class="hl__list">
+    {
+      items.map((item, i) => (
+        <li class="hl__item" data-hover-item={i} data-reveal="up" style={`--d:${i * 80}ms`}>
+          <span class="hl__num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="hl__title">{item.title}</span>
+          <span class="hl__note">{item.note}</span>
+          <span class="hl__thumb">
+            <Media image={item.image} ratio="1/1" sizes="96px" reveal={false} badge={false} />
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="hl__preview" data-hover-preview aria-hidden="true">
+    {
+      items.map((item, i) => (
+        <div class:list={['hl__frame', { 'is-current': i === 0 }]} data-hover-frame={i}>
+          <Media image={item.image} ratio="3/4" sizes="320px" reveal={false} badge={false} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .hl {
+    position: relative;
+  }
+  .hl__list {
+    border-top: 1px solid var(--c-line);
+  }
+  .hl__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: clamp(20px, 2.6vw, 36px);
+    border-bottom: 1px solid var(--c-line);
+    cursor: default;
+  }
+  .hl__num {
+    font-size: var(--fs-label);
+    letter-spacing: 0.2em;
+    color: var(--c-stone);
+  }
+  .hl__title {
+    font-family: var(--f-serif);
+    font-size: clamp(2.25rem, 6vw, 6rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    transition:
+      transform 900ms var(--ease-out),
+      color 500ms;
+  }
+  .hl--italic .hl__title {
+    text-transform: none;
+    font-style: italic;
+  }
+  .hl__note {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    text-align: right;
+    max-width: 22ch;
+  }
+  .hl__thumb {
+    display: none;
+  }
+  .hl__list:hover .hl__title {
+    color: color-mix(in srgb, var(--c-ivory) 28%, transparent);
+  }
+  .hl__list .hl__item:hover .hl__title {
+    color: var(--c-white);
+    transform: translateX(clamp(12px, 2vw, 32px));
+  }
+
+  .hl__preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: clamp(220px, 20vw, 320px);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity 500ms var(--ease-std);
+  }
+  .hl__preview:global(.is-active) {
+    opacity: 1;
+  }
+  .hl__frame {
+    position: absolute;
+    inset: 0 0 auto;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 700ms var(--ease-inout);
+  }
+  .hl__frame:first-child {
+    position: relative;
+  }
+  .hl__frame:global(.is-current) {
+    clip-path: inset(0 0 0 0);
+    z-index: 1;
+  }
+
+  @media (hover: none), (pointer: coarse), (max-width: 767px) {
+    .hl__preview {
+      display: none;
+    }
+    .hl__item {
+      grid-template-columns: 1fr 72px;
+      grid-template-areas: 'num thumb' 'title thumb' 'note thumb';
+      gap: 6px 20px;
+      align-items: center;
+    }
+    .hl__num { grid-area: num; }
+    .hl__title { grid-area: title; }
+    .hl__note { grid-area: note; text-align: left; }
+    .hl__thumb {
+      grid-area: thumb;
+      display: block;
+      width: 72px;
+    }
+  }
+</style>

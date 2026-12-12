@@ -1,0 +1,20 @@
+---
+/** Renders verified information, or a clearly marked "To be confirmed" placeholder. */
+interface Props {
+  value?: string | null;
+  placeholder: string;
+  class?: string;
+}
+const { value, placeholder, class: className } = Astro.props;
+---
+
+{
+  value ? (
+    <span class={className}>{value}</span>
+  ) : (
+    <span class:list={['pending', className]}>
+      <span>{placeholder}</span>
+      <span class="pending__tag">To be confirmed</span>
+    </span>
+  )
+}

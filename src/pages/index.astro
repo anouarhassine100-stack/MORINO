@@ -1,0 +1,617 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Marquee from '../components/Marquee.astro';
+import StoreCard from '../components/StoreCard.astro';
+import InstagramSection from '../components/InstagramSection.astro';
+import { stores } from '../config/site';
+import type { ImageKey } from '../data/images';
+
+const edit: { image: ImageKey; label: string; href: string; ratio: string; cls: string }[] = [
+  { image: 'women02', label: 'Look 01 — Women', href: '/women/', ratio: '3/4', cls: 'e1' },
+  { image: 'men05', label: 'Look 02 — Men', href: '/men/', ratio: '4/5', cls: 'e2' },
+  { image: 'detail01', label: 'Detail — Leather', href: '/men/', ratio: '3/4', cls: 'e3' },
+  { image: 'men09', label: 'Look 03 — Men', href: '/men/', ratio: '3/4', cls: 'e4' },
+  { image: 'women03', label: 'Look 04 — Women', href: '/women/', ratio: '4/5', cls: 'e5' },
+];
+---
+
+<BaseLayout
+  title="Beyond the Ordinary | Fashion Boutiques in Marrakech"
+  description="MORINO is an independent fashion label with two boutiques in Marrakech, Massira 1 and Sidi Abbad. Discover the collections, the world and the stores."
+  theme="home"
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-diptych aria-labelledby="hero-title">
+    <div class="hero__sides">
+      <a href="/men/" class="hero__side hero__side--men" data-side="men" tabindex="-1" aria-hidden="true">
+        <Media image="men01" ratio="fill" sizes="(min-width: 768px) 50vw, 50vw" position="50% 25%" priority reveal={false} badge="tl" />
+        <span class="hero__side-label"><span class="num">01</span> Men</span>
+      </a>
+      <a href="/women/" class="hero__side hero__side--women" data-side="women" tabindex="-1" aria-hidden="true">
+        <Media image="women01" ratio="fill" sizes="(min-width: 768px) 50vw, 50vw" position="50% 30%" priority reveal={false} badge="tr" />
+        <span class="hero__side-label"><span class="num">02</span> Women</span>
+      </a>
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+
+    <div class="hero__content container">
+      <p class="eyebrow eyebrow--line" data-reveal="up" style="--d:300ms">MORINO — Marrakech</p>
+      <SplitHeading as="h1" id="hero-title" lines={['Beyond the', 'ordinary.']} class="display hero__title" delay={400} />
+      <div class="hero__foot">
+        <p class="hero__sub" data-reveal="up" style="--d:800ms">A different perspective on everyday style.</p>
+        <div class="hero__ctas" data-reveal="up" style="--d:950ms">
+          <span data-side="men"><Button href="/men/">Explore Men</Button></span>
+          <span data-side="women"><Button href="/women/" variant="ghost">Explore Women</Button></span>
+        </div>
+      </div>
+    </div>
+    <a href="#intro" class="hero__scroll" aria-label="Scroll to introduction">
+      <span>Scroll</span><span class="hero__scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro section" id="intro" aria-labelledby="intro-title">
+    <div class="container intro__grid">
+      <div class="intro__text">
+        <p class="eyebrow eyebrow--line" data-reveal="up">The perspective</p>
+        <SplitHeading
+          id="intro-title"
+          lines={['More than', '<em>what you</em>', 'wear.']}
+          class="display intro__title"
+        />
+        <div class="intro__copy">
+          <p class="lead" data-reveal="up" style="--d:150ms">
+            An expression of individuality. A perspective shaped by detail, creativity and the culture of contemporary
+            fashion.
+          </p>
+          <p class="body" data-reveal="up" style="--d:250ms">
+            MORINO brings high-fashion editorial attitude and contemporary niche streetwear together in two boutiques
+            in Marrakech — Massira 1 and Sidi Abbad — each presenting both the Men and Women collections.
+          </p>
+          <div data-reveal="up" style="--d:350ms">
+            <a href="/our-world/" class="link">Discover our world <Icon name="arrow-right" size={14} /></a>
+          </div>
+        </div>
+      </div>
+      <div class="intro__visual">
+        <Media image="detail03" ratio="3/4" sizes="(min-width: 1024px) 34vw, 80vw" parallax={0.07} class="intro__img-a" badge="tr" />
+        <Media image="men04" ratio="4/3" sizes="(min-width: 1024px) 22vw, 55vw" class="intro__img-b" delay={250} badge="br" />
+      </div>
+    </div>
+  </section>
+
+  <Marquee items={['MORINO Men', 'Marrakech', 'MORINO Women', 'Beyond the ordinary']} />
+
+  <!-- ============ CHAPTER 01 — MEN ============ -->
+  <section class="ch-men" aria-labelledby="ch-men-title">
+    <div class="ch-men__media">
+      <Media image="men02" ratio="fill" sizes="100vw" position="50% 35%" parallax={0.1} badge="tr" />
+    </div>
+    <div class="ch-men__shade" aria-hidden="true"></div>
+    <div class="container ch-men__content">
+      <div class="ch-men__top">
+        <span class="num" data-reveal="up">Chapter 01</span>
+        <span class="eyebrow" data-reveal="up">MORINO Men</span>
+      </div>
+      <h2 class="mega ch-men__title" id="ch-men-title" data-reveal="up">Men</h2>
+      <div class="ch-men__bottom">
+        <p class="lead" data-reveal="up" style="--d:100ms">
+          Structure, attitude and detail. Silhouettes with presence, made for the city.
+        </p>
+        <div data-reveal="up" style="--d:200ms">
+          <Button href="/men/">Explore Men</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER 02 — WOMEN ============ -->
+  <section class="ch-women surface-soft section" aria-labelledby="ch-women-title">
+    <div class="container ch-women__grid">
+      <div class="ch-women__text">
+        <div class="ch-women__top">
+          <span class="num" data-reveal="up">Chapter 02</span>
+          <span class="eyebrow" data-reveal="up">MORINO Women</span>
+        </div>
+        <SplitHeading id="ch-women-title" lines={['<em>Women</em>']} class="ch-women__title" />
+        <p class="lead" data-reveal="up" style="--d:150ms">Quiet confidence, expressed in form.</p>
+        <p class="body" data-reveal="up" style="--d:250ms">
+          Sculpted lines, soft volumes and considered detail — an editorial wardrobe with its own voice.
+        </p>
+        <div data-reveal="up" style="--d:350ms">
+          <Button href="/women/" variant="ghost">Explore Women</Button>
+        </div>
+      </div>
+      <a href="/women/" class="ch-women__main group" tabindex="-1" aria-hidden="true">
+        <Media image="women05" ratio="4/5" sizes="(min-width: 1024px) 40vw, 90vw" zoom parallax={0.05} />
+      </a>
+      <div class="ch-women__aside">
+        <Media image="women06" ratio="3/4" sizes="(min-width: 1024px) 16vw, 40vw" delay={200} badge="br" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE EDIT ============ -->
+  <section class="edit section" aria-labelledby="edit-title">
+    <div class="container">
+      <div class="edit__head">
+        <div>
+          <p class="eyebrow eyebrow--line" data-reveal="up">Collection</p>
+          <SplitHeading id="edit-title" lines={['The latest', '<em>edit</em>']} class="display edit__title" />
+        </div>
+        <p class="body" data-reveal="up" style="--d:150ms">
+          Selected looks from MORINO Men and MORINO Women, presented in our Marrakech boutiques.
+        </p>
+      </div>
+      <div class="edit__grid">
+        {
+          edit.map((item, i) => (
+            <a href={item.href} class:list={['edit__item group', item.cls]}>
+              <Media image={item.image} ratio={item.ratio} sizes="(min-width: 1024px) 36vw, 90vw" zoom delay={(i % 3) * 120} />
+              <span class="edit__caption" data-reveal="up">
+                <span>{item.label}</span>
+                <Icon name="arrow-right" size={14} />
+              </span>
+            </a>
+          ))
+        }
+        <div class="edit__note" data-reveal="up">
+          <p class="h3">
+            Discover the pieces in person — <em class="serif stone">in Marrakech.</em>
+          </p>
+          <a href="/our-stores/" class="link">Visit our stores <Icon name="arrow-right" size={14} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORES ============ -->
+  <section class="stores section surface-charcoal" aria-labelledby="stores-title">
+    <div class="container">
+      <div class="stores__head">
+        <p class="eyebrow eyebrow--line" data-reveal="up">Physical destinations</p>
+        <SplitHeading id="stores-title" lines={['Two boutiques.', '<em>One world.</em>']} class="display stores__title" />
+      </div>
+      <div class="stores__grid">
+        {stores.map((s, i) => <StoreCard store={s} offset={i === 1} delay={i * 150} />)}
+      </div>
+      <div class="stores__more" data-reveal="up">
+        <Button href="/our-stores/" variant="dark">All store information</Button>
+      </div>
+    </div>
+  </section>
+
+  <InstagramSection />
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__sides {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    z-index: -2;
+    animation: hero-in 2.4s var(--ease-out) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+  .hero__side {
+    position: relative;
+    flex: 1 1 0;
+    overflow: hidden;
+    transition:
+      flex-grow 1.2s var(--ease-inout),
+      filter 1s var(--ease-out);
+  }
+  .hero__side + .hero__side {
+    border-left: 1px solid rgb(9 9 9 / 0.9);
+  }
+  .hero[data-focus='men'] .hero__side--men,
+  .hero[data-focus='women'] .hero__side--women {
+    flex-grow: 1.45;
+  }
+  .hero[data-focus='men'] .hero__side--women,
+  .hero[data-focus='women'] .hero__side--men {
+    filter: brightness(0.45);
+  }
+  .hero__side-label {
+    position: absolute;
+    top: calc(var(--header-h) + 64px);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--f-serif);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hero__side--men .hero__side-label {
+    left: var(--gutter);
+  }
+  .hero__side--women .hero__side-label {
+    right: var(--gutter);
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(9 9 9 / 0.92) 0%, rgb(9 9 9 / 0.35) 45%, rgb(9 9 9 / 0.1) 75%),
+      radial-gradient(ellipse at 30% 80%, rgb(9 9 9 / 0.4), transparent 60%);
+  }
+  .hero__content {
+    position: absolute;
+    inset: auto 0 0;
+    padding-bottom: clamp(40px, 6vw, 80px);
+    pointer-events: none;
+  }
+  .hero__content :global(a) {
+    pointer-events: auto;
+  }
+  .hero__title {
+    margin-top: 20px;
+    color: var(--c-white);
+    font-size: clamp(3.4rem, 11.5vw, 12.5rem);
+    line-height: 0.86;
+  }
+  .hero__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-top: clamp(24px, 3vw, 40px);
+  }
+  .hero__sub {
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--c-ivory);
+    max-width: 30ch;
+  }
+  .hero__ctas {
+    display: flex;
+    gap: 12px;
+  }
+  .hero__scroll {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 50%;
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .hero__scroll {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      right: calc(var(--gutter) - 6px);
+      bottom: 44%;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      color: var(--c-ivory);
+    }
+    .hero__scroll-line {
+      width: 1px;
+      height: 72px;
+      background: linear-gradient(var(--c-ivory), transparent);
+      animation: scroll-cue 2.4s var(--ease-inout) infinite;
+      transform-origin: top;
+    }
+  }
+  @keyframes scroll-cue {
+    0% { transform: scaleY(0); }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  @media (max-width: 767px) {
+    .hero__side-label {
+      top: calc(var(--header-h) + 20px);
+      font-size: 0.9rem;
+    }
+    .hero__foot {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero__ctas {
+      flex-direction: column;
+    }
+    .hero__ctas :global(.btn) {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Intro ---------- */
+  .intro__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap);
+    align-items: center;
+  }
+  .intro__text {
+    grid-column: 1 / 7;
+  }
+  .intro__title {
+    margin-top: 28px;
+  }
+  .intro__title :global(em),
+  .edit__title :global(em),
+  .stores__title :global(em) {
+    font-style: italic;
+    text-transform: none;
+    color: var(--c-stone);
+  }
+  .intro__copy {
+    display: grid;
+    gap: 24px;
+    max-width: 46ch;
+    margin-top: 40px;
+    margin-left: clamp(0px, 8vw, 140px);
+  }
+  .intro__visual {
+    grid-column: 8 / 13;
+    position: relative;
+    padding-bottom: 18%;
+  }
+  .intro__visual :global(.intro__img-b) {
+    position: absolute;
+    left: -38%;
+    bottom: 0;
+    width: 58%;
+    border: 10px solid var(--c-black);
+  }
+  @media (max-width: 1023px) {
+    .intro__text,
+    .intro__visual {
+      grid-column: 1 / -1;
+    }
+    .intro__copy {
+      margin-left: 0;
+    }
+    .intro__visual {
+      margin-top: 56px;
+      margin-left: 18%;
+    }
+    .intro__visual :global(.intro__img-b) {
+      left: -24%;
+    }
+  }
+
+  /* ---------- Chapter Men ---------- */
+  .ch-men {
+    position: relative;
+    min-height: 110svh;
+    display: flex;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .ch-men__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .ch-men__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(9 9 9 / 0.85), rgb(9 9 9 / 0.2) 60%, rgb(9 9 9 / 0.55));
+  }
+  .ch-men__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: calc(var(--header-h) + 40px) clamp(48px, 6vw, 88px);
+  }
+  .ch-men__top {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .ch-men__title {
+    font-size: clamp(6rem, 30vw, 30rem);
+    line-height: 0.75;
+    color: var(--c-white);
+    margin-left: -0.05em;
+  }
+  .ch-men__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    border-top: 1px solid var(--c-line-strong);
+    padding-top: 28px;
+  }
+  .ch-men__bottom .lead {
+    max-width: 34ch;
+  }
+  @media (max-width: 767px) {
+    .ch-men__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ---------- Chapter Women ---------- */
+  .ch-women__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap);
+    align-items: end;
+  }
+  .ch-women__text {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    display: grid;
+    gap: 24px;
+    align-self: center;
+    position: relative;
+    z-index: 2;
+  }
+  .ch-women__top {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .ch-women__title {
+    font-family: var(--f-serif);
+    font-size: clamp(5rem, 17vw, 17rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin-right: -40%;
+  }
+  .ch-women__title :global(em) {
+    font-style: italic;
+  }
+  .ch-women__text .lead {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+  }
+  .ch-women__main {
+    grid-column: 6 / 11;
+    grid-row: 1;
+    display: block;
+  }
+  .ch-women__aside {
+    grid-column: 11 / 13;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 30%;
+  }
+  @media (max-width: 1023px) {
+    .ch-women__text {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 40px;
+    }
+    .ch-women__title {
+      margin-right: 0;
+    }
+    .ch-women__main {
+      grid-column: 1 / 10;
+    }
+    .ch-women__aside {
+      grid-column: 10 / 13;
+      margin-top: 50%;
+    }
+  }
+
+  /* ---------- The Edit ---------- */
+  .edit__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: clamp(56px, 8vw, 120px);
+  }
+  .edit__title {
+    margin-top: 24px;
+  }
+  .edit__head .body {
+    max-width: 34ch;
+  }
+  .edit__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--gap);
+    row-gap: clamp(56px, 8vw, 120px);
+    align-items: start;
+  }
+  .edit__item {
+    display: block;
+  }
+  .e1 { grid-column: 1 / 6; }
+  .e2 { grid-column: 7 / 11; margin-top: 18vw; }
+  .e3 { grid-column: 11 / 13; margin-top: 4vw; }
+  .e4 { grid-column: 1 / 4; }
+  .e5 { grid-column: 5 / 10; margin-top: -10vw; }
+  .edit__note {
+    grid-column: 10 / 13;
+    align-self: end;
+    display: grid;
+    gap: 24px;
+    align-content: start;
+    max-width: 30ch;
+  }
+  .edit__caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--c-line);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    transition: border-color 600ms;
+  }
+  .edit__caption :global(svg) {
+    transition: transform 600ms var(--ease-out);
+  }
+  .edit__item:hover .edit__caption {
+    border-color: var(--c-ivory);
+  }
+  .edit__item:hover .edit__caption :global(svg) {
+    transform: translateX(6px);
+  }
+  @media (max-width: 1023px) {
+    .edit__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .e1 { grid-column: 1 / 9; }
+    .e2 { grid-column: 5 / 13; margin-top: 0; }
+    .e3 { grid-column: 1 / 6; margin-top: -30%; }
+    .e4 { grid-column: 7 / 13; margin-top: 0; }
+    .e5 { grid-column: 1 / 11; margin-top: 0; }
+    .edit__note { grid-column: 1 / -1; }
+  }
+
+  /* ---------- Stores ---------- */
+  .stores__head {
+    margin-bottom: clamp(56px, 8vw, 112px);
+  }
+  .stores__title {
+    margin-top: 24px;
+  }
+  .stores__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 112px);
+    align-items: start;
+  }
+  .stores__more {
+    margin-top: clamp(56px, 7vw, 96px);
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 1023px) {
+    .stores__grid {
+      grid-template-columns: 1fr;
+      gap: 72px;
+    }
+  }
+</style>

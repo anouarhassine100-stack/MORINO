@@ -1,0 +1,25 @@
+---
+/**
+ * Headline revealed line by line through a mask.
+ * Lines may contain trusted inline markup such as <em>.
+ */
+interface Props {
+  lines: string[];
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'div';
+  class?: string;
+  delay?: number;
+  id?: string;
+}
+const { lines, as: Tag = 'h2', class: className, delay = 0, id } = Astro.props;
+const label = lines.join(' ').replace(/<[^>]+>/g, '');
+---
+
+<Tag class:list={['split', className]} data-reveal="lines" style={`--d:${delay}ms`} aria-label={label} id={id}>
+  {
+    lines.map((line, i) => (
+      <span class="line" aria-hidden="true">
+        <span style={`--i:${i}`} set:html={line} />
+      </span>
+    ))
+  }
+</Tag>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found." theme="error" noindex>
+  <section class="nf">
+    <div class="container">
+      <p class="eyebrow eyebrow--line" data-reveal="up">Error 404</p>
+      <SplitHeading as="h1" lines={['Off the', '<em>map.</em>']} class="mega nf__title" delay={150} />
+      <p class="lead" data-reveal="up" style="--d:400ms">The page you are looking for does not exist or has moved.</p>
+      <div class="nf__actions" data-reveal="up" style="--d:500ms">
+        <Button href="/">Back to home</Button>
+        <Button href="/our-stores/" variant="ghost">Our stores</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 48px) 96px;
+  }
+  .nf__title {
+    margin-block: 28px 32px;
+  }
+  .nf__title :global(em) {
+    font-style: italic;
+    text-transform: none;
+    color: var(--c-stone);
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+  }
+</style>

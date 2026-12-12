@@ -1,0 +1,177 @@
+---
+/**
+ * Responsive editorial image.
+ * - WebP + JPG fallback at several widths (never upscaled)
+ * - optional masked reveal on scroll, subtle parallax, hover zoom
+ * - shows a "Placeholder image" tag for non-official photography
+ */
+import { Picture } from 'astro:assets';
+import { images, type ImageKey, type SiteImage } from '../data/images';
+import { site } from '../config/site';
+
+interface Props {
+  image: ImageKey | SiteImage;
+  alt?: string;
+  /** CSS aspect-ratio, e.g. "3/4". Use "fill" to fill a positioned parent. */
+  ratio?: string;
+  sizes?: string;
+  position?: string;
+  priority?: boolean;
+  reveal?: boolean;
+  zoom?: boolean;
+  /** Parallax strength, e.g. 0.08. 0 disables. */
+  parallax?: number;
+  caption?: string;
+  badge?: 'tl' | 'tr' | 'bl' | 'br' | false;
+  delay?: number;
+  class?: string;
+}
+
+const {
+  image,
+  alt,
+  ratio = '3/4',
+  sizes = '100vw',
+  position = 'center',
+  priority = false,
+  reveal = true,
+  zoom = false,
+  parallax = 0,
+  caption,
+  badge = 'bl',
+  delay = 0,
+  class: className,
+} = Astro.props;
+
+const img: SiteImage = typeof image === 'string' ? images[image] : image;
+const widths = [480, 800, 1200, 1600, 2000].filter((w) => w <= img.src.width);
+if (!widths.includes(img.src.width) && img.src.width < 2000) widths.push(img.src.width);
+const fill = ratio === 'fill';
+const showBadge = site.showPlaceholderBadges && img.placeholder && badge;
+---
+
+<figure
+  class:list={['media', { 'media--fill': fill, 'media--zoom': zoom, 'media--parallax': parallax }, className]}
+  style={`${fill ? '' : `--ratio:${ratio};`}--pos:${position};--d:${delay}ms`}
+  data-reveal={reveal ? 'media' : undefined}
+>
+  <div class="media__frame">
+    <div class="media__inner" data-parallax={parallax || undefined}>
+      <Picture
+        src={img.src}
+        alt={alt ?? img.alt}
+        widths={widths}
+        sizes={sizes}
+        formats={['webp']}
+        quality={68}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
+      />
+    </div>
+  </div>
+  {
+    showBadge && (
+      <span class:list={['media__badge', `media__badge--${badge}`]} aria-hidden="true">
+        Placeholder image
+      </span>
+    )
+  }
+  {caption && <figcaption class="media__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .media {
+    position: relative;
+    margin: 0;
+  }
+  .media__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    background: var(--c-charcoal);
+  }
+  .media--fill,
+  .media--fill .media__frame {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .media__inner {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  .media--parallax .media__inner {
+    inset: -9% 0;
+  }
+  .media :global(picture),
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+  .media :global(img) {
+    object-fit: cover;
+    object-position: var(--pos);
+    transition: transform 1.6s var(--ease-out);
+  }
+  .media--zoom:hover :global(img),
+  :global(a:hover) > .media--zoom :global(img),
+  :global(.group:hover) .media--zoom :global(img) {
+    transform: scale(1.045);
+  }
+
+  /* Masked reveal */
+  :global(.js) .media[data-reveal] .media__frame {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.5s var(--ease-inout) var(--d);
+  }
+  :global(.js) .media[data-reveal] :global(img) {
+    transform: scale(1.22);
+    transition: transform 2.2s var(--ease-out) var(--d);
+  }
+  :global(.js) .media[data-reveal].is-in .media__frame {
+    clip-path: inset(0 0 0 0);
+  }
+  :global(.js) .media[data-reveal].is-in :global(img) {
+    transform: scale(1);
+  }
+  :global(.js) .media--zoom[data-reveal].is-in:hover :global(img),
+  :global(.js .group:hover) .media--zoom[data-reveal].is-in :global(img),
+  :global(.js a:hover) > .media--zoom[data-reveal].is-in :global(img) {
+    transform: scale(1.045);
+    transition-duration: 1.6s;
+    transition-delay: 0ms;
+  }
+
+  .media__badge {
+    position: absolute;
+    z-index: 2;
+    padding: 4px 8px;
+    background: color-mix(in srgb, var(--c-black) 72%, transparent);
+    backdrop-filter: blur(6px);
+    color: color-mix(in srgb, var(--c-ivory) 80%, transparent);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .media__badge--bl { left: 10px; bottom: 10px; }
+  .media__badge--br { right: 10px; bottom: 10px; }
+  /* Sections under the fixed header set --badge-top to clear it */
+  .media__badge--tl { left: 10px; top: var(--badge-top, 10px); }
+  .media__badge--tr { right: 10px; top: var(--badge-top, 10px); }
+  .media--fill .media__badge--bl { bottom: 16px; left: 16px; }
+
+  .media__caption {
+    margin-top: 14px;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--c-stone);
+  }
+</style>

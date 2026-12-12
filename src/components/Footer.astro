@@ -1,0 +1,193 @@
+---
+import { instagram, instagramUrl, site, stores } from '../config/site';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer" aria-labelledby="footer-title">
+  <div class="container">
+    <div class="footer__top">
+      <p class="footer__statement" data-reveal="up">
+        A different perspective <em class="serif">on everyday style.</em>
+      </p>
+      <a href="#top" class="link footer__back">Back to top <Icon name="arrow-up-right" size={13} /></a>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <p class="eyebrow">Collections</p>
+        <ul>
+          <li><a href="/men/">Men</a></li>
+          <li><a href="/women/">Women</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">House</p>
+        <ul>
+          <li><a href="/our-world/">Our World</a></li>
+          <li><a href="/our-stores/">Our Stores</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Instagram</p>
+        <ul>
+          {
+            Object.values(instagram).map((acc) => (
+              <li>
+                <a href={instagramUrl(acc)} target="_blank" rel="noopener noreferrer">
+                  {acc.handle ? `@${acc.handle}` : acc.label}
+                  <Icon name="arrow-up-right" size={12} />
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="eyebrow">Visit &amp; contact</p>
+        <ul>
+          {
+            stores.map((s) => (
+              <li>
+                <a href={`/our-stores/#store-${s.id}`}>{s.name}</a>
+              </li>
+            ))
+          }
+          <li>
+            {
+              site.email ? (
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              ) : (
+                <a href="/our-stores/#contact">Contact</a>
+              )
+            }
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__wordmark" id="footer-title" aria-label="MORINO">
+      <span aria-hidden="true">MORINO</span>
+    </p>
+
+    <div class="footer__bottom">
+      <span>© {year} MORINO</span>
+      <span>{site.location}</span>
+      <span>Men / Women</span>
+    </div>
+    {
+      site.showPlaceholderBadges && (
+        <p class="footer__note">
+          Photography shown is placeholder imagery and does not depict MORINO products or boutiques.
+        </p>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    background: var(--c-black);
+    border-top: 1px solid var(--c-line);
+    padding-top: var(--section-sm);
+    padding-bottom: 28px;
+    overflow: hidden;
+  }
+  .footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    padding-bottom: var(--section-sm);
+  }
+  .footer__statement {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    letter-spacing: var(--track-tight);
+    max-width: 14ch;
+  }
+  .footer__statement em {
+    color: var(--c-stone);
+  }
+  .footer__back {
+    flex-shrink: 0;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-block: 48px;
+    border-top: 1px solid var(--c-line);
+  }
+  .footer__col .eyebrow {
+    margin-bottom: 18px;
+  }
+  .footer__col li + li {
+    margin-top: 6px;
+  }
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: var(--fs-small);
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--c-ivory) 78%, transparent);
+    transition: color var(--dur-fast);
+  }
+  .footer__col a:hover {
+    color: var(--c-white);
+  }
+  .footer__wordmark {
+    font-family: var(--f-serif);
+    font-size: 21.5vw;
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--c-ivory);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-top: 0.08em;
+    user-select: none;
+  }
+  @media (min-width: 1600px) {
+    .footer__wordmark {
+      font-size: 21.5rem;
+    }
+  }
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--c-line);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+  }
+  .footer__note {
+    margin-top: 16px;
+    font-size: 0.6875rem;
+    color: color-mix(in srgb, var(--c-ivory) 40%, transparent);
+  }
+  @media (max-width: 767px) {
+    .footer__top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 40px;
+    }
+    .footer__bottom {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+</style>

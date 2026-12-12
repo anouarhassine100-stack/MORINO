@@ -1,0 +1,28 @@
+---
+/** Paragraph whose words light up progressively as it scrolls through view. */
+interface Props {
+  text: string;
+  as?: 'p' | 'h2';
+  class?: string;
+  id?: string;
+}
+const { text, as: Tag = 'p', class: className, id } = Astro.props;
+const words = text.split(/\s+/);
+---
+
+<Tag class:list={['scroll-text', className]} data-scroll-text id={id}>
+  {words.map((w) => <><span class="w">{w}</span> </>)}
+</Tag>
+
+<style>
+  .scroll-text .w {
+    color: color-mix(in srgb, var(--c-ivory) 22%, transparent);
+    transition: color 500ms var(--ease-std);
+  }
+  .scroll-text .w:global(.on) {
+    color: var(--c-ivory);
+  }
+  :global(html:not(.js)) .scroll-text .w {
+    color: inherit;
+  }
+</style>

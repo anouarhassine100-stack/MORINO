@@ -1,0 +1,85 @@
+---
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  title: string;
+  image: ImageKey;
+}
+const { href, label, title, image } = Astro.props;
+---
+
+<a href={href} class="next group" aria-label={`${label}: ${title}`}>
+  <div class="next__media">
+    <Media image={image} ratio="fill" sizes="100vw" zoom badge="tr" />
+    <div class="next__shade"></div>
+  </div>
+  <div class="next__content container">
+    <span class="eyebrow eyebrow--line">{label}</span>
+    <span class="next__title">{title}</span>
+    <span class="next__cta">
+      Enter <Icon name="arrow-right" size={18} />
+    </span>
+  </div>
+</a>
+
+<style>
+  .next {
+    position: relative;
+    display: block;
+    height: clamp(420px, 72vh, 760px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .next__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .next__shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(9 9 9 / 0.6);
+    transition: background-color 900ms var(--ease-out);
+  }
+  .next:hover .next__shade {
+    background: rgb(9 9 9 / 0.4);
+  }
+  .next__content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .next__title {
+    font-family: var(--f-serif);
+    font-size: var(--fs-mega);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    transition: letter-spacing 1.2s var(--ease-out);
+  }
+  .next:hover .next__title {
+    letter-spacing: -0.01em;
+  }
+  .next__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: var(--fs-label);
+    font-weight: 600;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+  }
+  .next__cta :global(svg) {
+    transition: transform 700ms var(--ease-out);
+  }
+  .next:hover .next__cta :global(svg) {
+    transform: translateX(8px);
+  }
+</style>

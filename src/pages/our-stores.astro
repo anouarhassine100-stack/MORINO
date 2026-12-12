@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SplitHeading from '../components/SplitHeading.astro';
+import StoreDetail from '../components/StoreDetail.astro';
+import InstagramSection from '../components/InstagramSection.astro';
+import Icon from '../components/Icon.astro';
+import Pending from '../components/Pending.astro';
+import Button from '../components/Button.astro';
+import { stores, getStore, site, instagram, instagramUrl } from '../config/site';
+---
+
+<BaseLayout
+  title="Our Stores · Boutiques in Marrakech"
+  description="Visit MORINO in Marrakech, Morocco. Two boutiques — Massira 1 and Sidi Abbad — each with the Men and Women collections. Addresses, opening hours, contact details and directions."
+  theme="stores"
+>
+  <!-- ============ INTRO ============ -->
+  <section class="os-hero" aria-labelledby="os-title">
+    <div class="container">
+      <p class="eyebrow eyebrow--line" data-reveal="up" style="--d:150ms">Physical destinations — Marrakech</p>
+      <SplitHeading as="h1" id="os-title" lines={['Our', '<em>Stores</em>']} class="mega os-hero__title" delay={250} />
+      <div class="os-hero__foot">
+        <p class="lead" data-reveal="up" style="--d:600ms">
+          Two boutiques in Marrakech — Massira 1 and Sidi Abbad — each presenting MORINO Men and MORINO Women,
+          built around black wood, black walls and carefully arranged garments.
+        </p>
+        <nav class="os-jump" aria-label="Boutiques" data-reveal="up" style="--d:750ms">
+          {
+            stores.map((s) => (
+              <a href={`#store-${s.id}`} class="os-jump__link">
+                <span class="num">{s.index}</span>
+                <span class="os-jump__name">{s.name}</span>
+                <Icon name="arrow-down" size={18} />
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <StoreDetail store={getStore('massira')} secondary="interior03" />
+  <StoreDetail store={getStore('sidi-abbad')} secondary="interior02" reverse tone="charcoal" />
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section os-contact" id="contact" aria-labelledby="os-contact-title">
+    <div class="container os-contact__grid">
+      <div>
+        <p class="eyebrow eyebrow--line" data-reveal="up">Contact</p>
+        <SplitHeading id="os-contact-title" lines={['Before', 'you <em>visit.</em>']} class="h1 os-contact__title" />
+      </div>
+      <div class="os-contact__body">
+        <p class="lead" data-reveal="up">
+          For questions about pieces, availability or visiting the boutiques, reach out to MORINO directly.
+        </p>
+        <dl class="os-contact__list" data-reveal="up" style="--d:120ms">
+          <div>
+            <dt class="eyebrow">E-mail</dt>
+            <dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Pending placeholder="General e-mail" />}</dd>
+          </div>
+          {
+            stores.map((s) => (
+              <div>
+                <dt class="eyebrow">{s.name}</dt>
+                <dd>
+                  {s.phone ? <a href={`tel:${s.phone.replace(/\s/g, '')}`}>{s.phone}</a> : <Pending placeholder="Telephone" />}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="os-contact__actions" data-reveal="up" style="--d:200ms">
+          {
+            Object.values(instagram).map((acc, i) => (
+              <Button href={instagramUrl(acc)} external icon="instagram" variant={i === 0 ? 'solid' : 'ghost'}>
+                {acc.label}
+              </Button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <InstagramSection frames={['interior01', 'men02', 'detail02', 'women04', 'interior04']} />
+</BaseLayout>
+
+<style>
+  .os-hero {
+    padding-top: calc(var(--header-h) + clamp(64px, 10vw, 160px));
+    padding-bottom: clamp(56px, 7vw, 112px);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .os-hero__title {
+    margin-top: 28px;
+    color: var(--c-white);
+  }
+  .os-hero__title :global(em) {
+    font-style: italic;
+    text-transform: none;
+    color: var(--c-stone);
+    margin-left: 0.6em;
+  }
+  .os-hero__foot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 6vw, 112px);
+    align-items: end;
+    margin-top: clamp(40px, 6vw, 88px);
+  }
+  .os-hero__foot .lead {
+    max-width: 44ch;
+  }
+  .os-jump {
+    display: grid;
+    border-top: 1px solid var(--c-line);
+  }
+  .os-jump__link {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--c-line);
+    transition: padding 600ms var(--ease-out);
+  }
+  .os-jump__name {
+    font-family: var(--f-serif);
+    font-size: var(--fs-h3);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .os-jump__link :global(svg) {
+    transition: transform 600ms var(--ease-out);
+  }
+  .os-jump__link:hover {
+    padding-left: 12px;
+  }
+  .os-jump__link:hover :global(svg) {
+    transform: translateY(4px);
+  }
+  @media (max-width: 1023px) {
+    .os-hero__foot {
+      grid-template-columns: 1fr;
+    }
+    .os-hero__title :global(em) {
+      margin-left: 0;
+    }
+  }
+
+  .os-contact {
+    border-top: 1px solid var(--c-line);
+    scroll-margin-top: var(--header-h);
+  }
+  .os-contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 112px);
+  }
+  .os-contact__title {
+    margin-top: 24px;
+  }
+  .os-contact__title :global(em) {
+    font-style: italic;
+    text-transform: none;
+    color: var(--c-stone);
+  }
+  .os-contact__body {
+    display: grid;
+    gap: 40px;
+    align-content: end;
+  }
+  .os-contact__list {
+    display: grid;
+    border-top: 1px solid var(--c-line);
+  }
+  .os-contact__list > div {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 18px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .os-contact__list dd {
+    margin: 0;
+  }
+  .os-contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 1023px) {
+    .os-contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .os-contact__list > div {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .os-contact__actions :global(.btn) {
+      flex: 1 1 100%;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "name": "morino",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MORINO — brand showcase and store discovery website (Marrakech).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  }
+}

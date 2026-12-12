@@ -1,0 +1,303 @@
+---
+import type { Store } from '../config/site';
+import { instagram, instagramUrl, addressLine } from '../config/site';
+import type { ImageKey } from '../data/images';
+import Media from './Media.astro';
+import Pending from './Pending.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import SplitHeading from './SplitHeading.astro';
+
+interface Props {
+  store: Store;
+  secondary: ImageKey;
+  reverse?: boolean;
+  tone?: 'black' | 'charcoal';
+}
+const { store, secondary, reverse = false, tone = 'black' } = Astro.props;
+---
+
+<section
+  class:list={['sd section', { 'sd--reverse': reverse, 'surface-charcoal': tone === 'charcoal' }]}
+  id={`store-${store.id}`}
+  aria-labelledby={`sd-${store.id}`}
+>
+  <div class="container">
+    <header class="sd__head">
+      <span class="sd__index" data-reveal="up">{store.index}</span>
+      <div>
+        <p class="eyebrow" data-reveal="up">{store.collections} — {store.city}</p>
+        <SplitHeading id={`sd-${store.id}`} lines={[store.name]} class="h1 sd__name" />
+      </div>
+    </header>
+
+    <div class="sd__grid">
+      <div class="sd__gallery">
+        <Media image={store.image as ImageKey} alt={store.imageAlt} ratio="16/11" sizes="(min-width: 1024px) 58vw, 100vw" parallax={0.05} badge={reverse ? 'tr' : 'tl'} />
+        <Media image={secondary} ratio="3/4" sizes="(min-width: 1024px) 18vw, 40vw" class="sd__small" delay={200} badge="br" />
+      </div>
+
+      <div class="sd__info" data-reveal="up" style="--d:150ms">
+        <dl class="sd__list">
+          <div class="sd__row">
+            <dt class="eyebrow"><Icon name="pin" size={14} /> Address</dt>
+            <dd class="sd__address">
+              <span>{addressLine(store)}</span>
+              {!store.address && <span class="pending__tag">Street address to be confirmed</span>}
+            </dd>
+          </div>
+          <div class="sd__row">
+            <dt class="eyebrow">Collections</dt>
+            <dd>{store.collections}</dd>
+          </div>
+          <div class="sd__row">
+            <dt class="eyebrow"><Icon name="clock" size={14} /> Opening hours</dt>
+            <dd>
+              {
+                store.hours ? (
+                  <table class="sd__hours">
+                    <tbody>
+                      {store.hours.map((h) => (
+                        <tr>
+                          <th scope="row">{h.days}</th>
+                          <td>{h.time}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : (
+                  <Pending placeholder="Days and hours" />
+                )
+              }
+            </dd>
+          </div>
+          <div class="sd__row">
+            <dt class="eyebrow"><Icon name="mail" size={14} /> Contact</dt>
+            <dd class="sd__contact">
+              {store.phone ? <a href={`tel:${store.phone.replace(/\s/g, '')}`}>{store.phone}</a> : <Pending placeholder="Telephone" />}
+              {store.email ? <a href={`mailto:${store.email}`}>{store.email}</a> : <Pending placeholder="E-mail" />}
+            </dd>
+          </div>
+          <div class="sd__row">
+            <dt class="eyebrow"><Icon name="instagram" size={14} /> Instagram</dt>
+            <dd class="sd__contact">
+              {Object.values(instagram).map((ig) => (
+                <a href={instagramUrl(ig)} target="_blank" rel="noopener noreferrer" class="sd__ig">
+                  {ig.handle ? `@${ig.handle}` : <Pending placeholder={ig.label} />}
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              ))}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="sd__map">
+          <div class="sd__map-grid" aria-hidden="true"></div>
+          <div class="sd__map-pin" aria-hidden="true"><span></span></div>
+          <div class="sd__map-text">
+            <span class="eyebrow">Location</span>
+            <span class="sd__map-city">{store.area}</span>
+            <span class="small">{store.mapsVerified ? 'Marrakech, Morocco' : 'Marrakech — exact map location to be confirmed'}</span>
+          </div>
+        </div>
+
+        <div class="sd__actions">
+          <Button href={store.mapsUrl} external icon="arrow-up-right">Get directions</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sd {
+    scroll-margin-top: var(--header-h);
+  }
+  .sd__head {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(20px, 4vw, 64px);
+    padding-bottom: clamp(28px, 3vw, 44px);
+    margin-bottom: clamp(40px, 5vw, 72px);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .sd__index {
+    font-family: var(--f-serif);
+    font-size: clamp(5rem, 13vw, 13rem);
+    line-height: 0.78;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--c-stone);
+  }
+  .sd__name {
+    margin-top: 12px;
+  }
+  .sd__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  .sd__gallery {
+    grid-column: 1 / 8;
+    position: relative;
+    padding-bottom: 14%;
+  }
+  .sd__gallery :global(.sd__small) {
+    position: absolute;
+    right: -6%;
+    bottom: 0;
+    width: 32%;
+    border: 10px solid var(--c-black);
+  }
+  .surface-charcoal .sd__gallery :global(.sd__small) {
+    border-color: var(--c-charcoal);
+  }
+  .sd__info {
+    grid-column: 9 / 13;
+    display: grid;
+    gap: 32px;
+  }
+  .sd--reverse .sd__gallery {
+    grid-column: 6 / 13;
+    grid-row: 1;
+  }
+  .sd--reverse .sd__gallery :global(.sd__small) {
+    right: auto;
+    left: -6%;
+  }
+  .sd--reverse .sd__info {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+  .sd__list {
+    display: grid;
+  }
+  .sd__row {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--c-line);
+  }
+  .sd__row:first-child {
+    padding-top: 0;
+  }
+  .sd__row dt {
+    margin-bottom: 10px;
+  }
+  .sd__row dd {
+    margin: 0;
+    font-size: var(--fs-body);
+  }
+  .sd__contact {
+    display: grid;
+    gap: 6px;
+  }
+  .sd__address {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .sd__contact a,
+  .sd__ig {
+    transition: color var(--dur-fast);
+  }
+  .sd__contact a:hover,
+  .sd__ig:hover {
+    color: var(--c-stone);
+  }
+  .sd__hours {
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+  }
+  .sd__hours th {
+    text-align: left;
+    font-weight: 400;
+    padding-right: 24px;
+    color: var(--c-text-muted);
+  }
+
+  /* Abstract map card — replaced by real location once verified */
+  .sd__map {
+    position: relative;
+    height: 160px;
+    overflow: hidden;
+    border: 1px solid var(--c-line-strong);
+    background: var(--c-charcoal);
+  }
+  .surface-charcoal .sd__map {
+    background: var(--c-black);
+  }
+  .sd__map-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--c-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--c-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(circle at 72% 50%, black, transparent 75%);
+  }
+  .sd__map-pin {
+    position: absolute;
+    top: 50%;
+    left: 72%;
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    background: var(--c-ivory);
+    border-radius: 50%;
+  }
+  .sd__map-pin span {
+    position: absolute;
+    inset: -10px;
+    border: 1px solid var(--c-ivory);
+    border-radius: 50%;
+    animation: ping 2.6s var(--ease-out) infinite;
+  }
+  @keyframes ping {
+    from {
+      transform: scale(0.4);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  .sd__map-text {
+    position: absolute;
+    left: 22px;
+    bottom: 18px;
+    display: grid;
+    gap: 2px;
+  }
+  .sd__map-city {
+    font-family: var(--f-serif);
+    font-size: 1.75rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .sd__map-text .small {
+    color: var(--c-text-muted);
+  }
+  .sd__actions :global(.btn) {
+    width: 100%;
+  }
+
+  @media (max-width: 1023px) {
+    .sd__gallery,
+    .sd--reverse .sd__gallery {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-right: 6%;
+    }
+    .sd--reverse .sd__gallery {
+      margin-right: 0;
+      margin-left: 6%;
+    }
+    .sd__info,
+    .sd--reverse .sd__info {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 40px;
+    }
+  }
+</style>

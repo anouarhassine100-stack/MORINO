@@ -1,0 +1,61 @@
+/* MORINO — design tokens */
+:root {
+  /* Palette */
+  --c-black: #090909;
+  --c-charcoal: #181818;
+  --c-soft: #242321;
+  --c-stone: #b5a995;
+  --c-ivory: #e8e4dc;
+  --c-white: #ffffff;
+
+  --c-text: var(--c-ivory);
+  --c-text-muted: color-mix(in srgb, var(--c-ivory) 62%, transparent);
+  --c-line: color-mix(in srgb, var(--c-ivory) 13%, transparent);
+  --c-line-strong: color-mix(in srgb, var(--c-ivory) 30%, transparent);
+
+  /* Type families */
+  --f-serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
+  --f-sans: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale (fluid) */
+  --fs-mega: clamp(4.25rem, 17vw, 17rem);
+  --fs-display: clamp(3rem, 9vw, 9.5rem);
+  --fs-h1: clamp(2.5rem, 6.2vw, 6.25rem);
+  --fs-h2: clamp(2rem, 4.4vw, 4.25rem);
+  --fs-h3: clamp(1.5rem, 2.4vw, 2.25rem);
+  --fs-h4: clamp(1.15rem, 1.5vw, 1.4rem);
+  --fs-lead: clamp(1.125rem, 1.45vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.6875rem;
+
+  --lh-tight: 0.94;
+  --lh-heading: 1.06;
+  --lh-body: 1.7;
+
+  --track-label: 0.28em;
+  --track-wide: 0.16em;
+  --track-tight: -0.025em;
+
+  /* Layout */
+  --max: 1600px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --gap: clamp(12px, 1.6vw, 24px);
+  --section: clamp(104px, 14vw, 216px);
+  --section-sm: clamp(64px, 8vw, 128px);
+  --header-h: 72px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-std: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-fast: 200ms;
+  --dur-mid: 600ms;
+  --dur-slow: 1200ms;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 88px;
+  }
+}
